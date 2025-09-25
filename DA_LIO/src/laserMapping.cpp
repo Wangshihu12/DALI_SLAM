@@ -421,6 +421,15 @@ void imu_cbk(const sensor_msgs::Imu::ConstPtr &msg_in)
     // cout<<"IMU got at: "<<msg_in->header.stamp.toSec()<<endl;
     sensor_msgs::Imu::Ptr msg(new sensor_msgs::Imu(*msg_in));
 
+    if (true)
+    {
+        // imu 角速度 加速度矫正
+        msg->angular_velocity.x = msg_in->angular_velocity.y;
+        msg->angular_velocity.y = msg_in->angular_velocity.x;
+        msg->linear_acceleration.x = msg_in->linear_acceleration.y;
+        msg->linear_acceleration.y = msg_in->linear_acceleration.x;
+    }
+
     if (abs(timediff_lidar_wrt_imu) > 0.1 && time_sync_en)
     {
         msg->header.stamp = \
