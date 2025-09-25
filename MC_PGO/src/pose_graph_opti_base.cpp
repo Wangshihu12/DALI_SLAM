@@ -20,6 +20,7 @@
 #include <gtsam/nonlinear/Values.h>
 #include <gtsam/slam/BetweenFactor.h>
 #include <pcl/registration/ndt.h>
+#include <gtsam/slam/PriorFactor.h>
 
 using namespace std;
 
@@ -225,8 +226,9 @@ int main(int argc, char **argv) {
             double time = fabs(target_keyframe.frame_start_time - source_keyframe.frame_start_time);
             double distance = gtsam::distance3(source_keyframe.frame_pose.translation(),
                                                target_keyframe.frame_pose.translation());
-            double angle = fabs((source_keyframe.frame_pose.rotation().inverse() *
-                            target_keyframe.frame_pose.rotation()).axisAngle().second * 57.3);
+            const double theta_rad = gtsam::Rot3::Logmap(source_keyframe.frame_pose.rotation().inverse() *
+                                     target_keyframe.frame_pose.rotation()).norm();
+            double angle = fabs(theta_rad * 57.3);
 
             if (time > 30 && distance < 3 && angle < 15) {
                 loopPair_index.push_back(pair<int, int>(i, j));
@@ -302,7 +304,8 @@ int main(int argc, char **argv) {
     gtsam::Values initial_values;
     auto prior_noise_model = gtsam::noiseModel::Diagonal::Variances(
             (gtsam::Vector(6) << 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12).finished());
-    pose_graph.addPrior(0, key_frames[0].frame_pose, prior_noise_model);
+    // pose_graph.addPrior(0, key_frames[0].frame_pose, prior_noise_model);
+    pose_graph.add(gtsam::PriorFactor<gtsam::Pose3>(0, key_frames[0].frame_pose, prior_noise_model));
 
     for (int j = 0; j < key_frames.size(); ++j) {
         initial_values.insert(j, key_frames[j].frame_pose);

@@ -29,6 +29,7 @@
 #include <pdal/StageFactory.hpp>
 #include <pdal/StageWrapper.hpp>
 #include <pdal/io/BufferReader.hpp>
+#include <gtsam/slam/PriorFactor.h>
 
 using namespace std;
 using namespace pdal;
@@ -971,7 +972,8 @@ int main(int argc, char **argv) {
     gtsam::Values initial_values;
     auto prior_noise_model = gtsam::noiseModel::Diagonal::Variances(
             (gtsam::Vector(6) << 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12).finished());
-    pose_graph.addPrior(0, vec_submap[0].submap_pose, prior_noise_model);
+    // pose_graph.addPrior(0, vec_submap[0].submap_pose, prior_noise_model);
+    pose_graph.add(gtsam::PriorFactor<gtsam::Pose3>(0, vec_submap[0].submap_pose, prior_noise_model));
 
     for (int j = 0; j < vec_submap.size(); ++j) {
         initial_values.insert(j, vec_submap[j].submap_pose);

@@ -126,7 +126,8 @@ void scanToMapRegi(PointCloudPtr scan_points, KD_TREE<PointXYZ> &kdtree_map,
         auto delta = tmp_pose.inverse() * scan_pose;
         // cout << scan2map_iteration << "th iteration, rotation change:" << delta.rotation().axisAngle().second * 57.3 << endl;
         // cout << scan2map_iteration << "th iteration, translation change:" << delta.translation().norm() * 100 << endl;
-        if (delta.rotation().AxisAngle().second * 57.3 < 0.05 &&
+        const double theta_rad = gtsam::Rot3::Logmap(delta.rotation()).norm();
+        if (theta_rad * 57.3 < 0.05 &&
             delta.translation().norm() * 100 < 1) // 0.05deg and 1cm
             break;
     }
