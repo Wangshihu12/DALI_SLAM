@@ -51,7 +51,7 @@ find_package(catkin REQUIRED COMPONENTS
   std_msgs
   pcl_ros
   tf
-  livox_ros_driver
+  livox_ros_driver2
   message_generation
   eigen_conversions  
 )
@@ -59,6 +59,7 @@ find_package(catkin REQUIRED COMPONENTS
 find_package(Eigen3 REQUIRED)
 find_package(PCL 1.8 REQUIRED)
 find_package(Boost REQUIRED timer) #GTSAM require
+find_package(Boost REQUIRED COMPONENTS serialization system filesystem thread)
 find_package(GTSAM REQUIRED PATHS "/home/third_library/gtsam-4.0.3/install")
 find_package(Ceres REQUIRED PATHS "/home/third_library/ceres-solver-2.1.0/install")
 

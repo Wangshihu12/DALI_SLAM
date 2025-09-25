@@ -12,13 +12,15 @@
 #include <pcl_conversions/pcl_conversions.h>
 #include <experimental/filesystem>
 
+using namespace std;
+
 namespace fs = std::experimental::filesystem;
 
 bool compare_time_func (LidarData lidar_data1, LidarData lidar_data2) { return (lidar_data1.start_time_s < lidar_data2.start_time_s); }
 bool compare_time_func1 (ouster_ros::Point pt1,ouster_ros::Point pt2) { return (pt1.t < pt2.t); }
 bool compare_time_func2 (velodyne_ros::Point pt1,velodyne_ros::Point pt2) { return (pt1.time < pt2.time); }
 
-void parseLivoxLidar(const livox_ros_driver::CustomMsgConstPtr &msg, int point_filter_num, LidarData &one_frame_lidar_data)
+void parseLivoxLidar(const livox_ros_driver2::CustomMsgConstPtr &msg, int point_filter_num, LidarData &one_frame_lidar_data)
 {
     ITPointCloud pointcloud;
     int point_num = msg->point_num;
@@ -203,7 +205,7 @@ void loadLidarDataFromRosbag(std::string rosbag_path, int lidar_type, int point_
         switch (lidar_type)
         {
             case LIVOX:
-                parseLivoxLidar(m.instantiate<livox_ros_driver::CustomMsg>(), point_filter_num, one_frame_lidar_data);
+                parseLivoxLidar(m.instantiate<livox_ros_driver2::CustomMsg>(), point_filter_num, one_frame_lidar_data);
                 lidar_data.push_back(one_frame_lidar_data);
                 break;
 
@@ -223,7 +225,7 @@ void loadLidarDataFromRosbag(std::string rosbag_path, int lidar_type, int point_
                 break;
 
             default:
-                cout << "Error LiDAR type!" << endl;
+                std::cout << "Error LiDAR type!" << std::endl;
                 break;
         }
     }
@@ -244,12 +246,12 @@ void loadLidarDataFromRosbag(std::string rosbag_path, int lidar_type, int point_
         switch (lidar_type)
         {
             case LIVOX:
-                parseLivoxLidar(m.instantiate<livox_ros_driver::CustomMsg>(), point_filter_num, one_frame_lidar_data);
+                parseLivoxLidar(m.instantiate<livox_ros_driver2::CustomMsg>(), point_filter_num, one_frame_lidar_data);
                 lidar_data.push_back(one_frame_lidar_data);
                 break;
 
             case VELO16:
-                cout << "vlp-16!" << endl;
+                std::cout << "vlp-16!" << std::endl;
                 break;
 
             case OUST64:
@@ -263,7 +265,7 @@ void loadLidarDataFromRosbag(std::string rosbag_path, int lidar_type, int point_
                 break;
 
             default:
-                cout << "Error LiDAR type!" << endl;
+                std::cout << "Error LiDAR type!" << std::endl;
                 break;
         }
     }
@@ -284,7 +286,7 @@ void loadLidarDataFromFolder(std::string fold_path, int point_filter_num, std::v
             PointCloudPtr pointcloud(new PointCloud());
             if (pcl::io::loadPCDFile(entry.path(),*pointcloud) != 0)
             {
-                cout << "load fail: " << filename << endl;
+                std::cout << "load fail: " << filename << std::endl;
                 continue;
             }
             for (int i = 0; i < pointcloud->size(); i+= point_filter_num) {
@@ -303,7 +305,7 @@ void loadLidarDataFromFolder(std::string fold_path, int point_filter_num, std::v
         }
     }
     sort(scan_vec.begin(), scan_vec.end(), compare_time_func);
-    cout << "scan_vec size: " << scan_vec.size() << endl;
+    std::cout << "scan_vec size: " << scan_vec.size() << std::endl;
 }
 
 void loadImuDataFromRosbag(std::string rosbag_path, std::vector<ImuData> &imu_data, double &dt)
@@ -333,7 +335,7 @@ void loadImuDataFromRosbag(std::string rosbag_path, std::vector<ImuData> &imu_da
     //cout << "dt: " << dt << endl;
     //cout << "imu_data size: " << imu_data.size() << endl;
     dt /= imu_data.size()-1;
-    std::cout << "imu dt: " << dt << "s" << endl;
+    std::cout << "imu dt: " << dt << "s" << std::endl;
 }
 
 void writePoseFile(std::string path, std::vector<PoseData> &pose_data)
@@ -358,7 +360,7 @@ void loadPoseFile(std::string pose_path, std::vector<PoseData> &pose_data)
 {
     ifstream ifs(pose_path);
     if (!ifs) {
-        cout << "pose file fail to read" << endl;
+        std::cout << "pose file fail to read" << std::endl;
         return;
     }
 
@@ -384,7 +386,7 @@ void loadPoseFile(std::string pose_path, std::vector<PoseData> &pose_data)
         pose.pose = gtsam::Pose3(gtsam::Rot3(r),p);
         pose_data.push_back(pose);
     }
-    cout << "pose size: " << pose_data.size() << endl;
+    std::cout << "pose size: " << pose_data.size() << std::endl;
     ifs.close();
 }
 
@@ -392,7 +394,7 @@ void loadExtrinsic(std::string path, gtsam::Pose3 &extrinsic)
 {
     ifstream ifs(path);
     if (!ifs) {
-        cout << "extrinsic file fail to read" << endl;
+        std::cout << "extrinsic file fail to read" << std::endl;
         return;
     }
 
@@ -410,7 +412,7 @@ void loadExtrinsic(std::string path, gtsam::Pose3 &extrinsic)
 
     //cout << matrix << endl;
     extrinsic = gtsam::Pose3(gtsam::Rot3(matrix.block<3,3>(0,0)),gtsam::Point3(matrix.block<3,1>(0,3)));
-    cout << "li_extrinsic: " << endl;
+    std::cout << "li_extrinsic: " << std::endl;
     extrinsic.print();
 
     ifs.close();

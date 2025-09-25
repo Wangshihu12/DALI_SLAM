@@ -33,7 +33,7 @@ RUN wget -O gtsam-4.0.3.tar.gz https://github.com/borglab/gtsam/archive/refs/tag
     && cd build && cmake .. && make -j$(($(nproc) - 4)) && make install \ 
     && cd /home/third_library \ 
     && mkdir -p livox_ws/src && cd livox_ws/src \ 
-    && git clone https://github.com/Livox-SDK/livox_ros_driver.git && cd ../ \
+    && git clone https://github.com/Livox-SDK/livox_ros_driver2.git && cd ../ \
     && /bin/bash -c "source /opt/ros/melodic/setup.bash && catkin_make -j$(($(nproc) - 4))" \
     && echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc \
     && echo "source /home/third_library/livox_ws/devel/setup.bash" >> ~/.bashrc \

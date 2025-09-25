@@ -36,7 +36,7 @@ template<typename T>
 inline void transformPoint(T &pt_in, gtsam::Pose3 pose, T &pt_out) {
     pt_out = pt_in;///first copy
     gtsam::Point3 pt(pt_in.x, pt_in.y, pt_in.z);
-    auto pt_world = pose.transformFrom(pt);
+    auto pt_world = pose.transform_from(pt);
     pt_out.x = pt_world.x();
     pt_out.y = pt_world.y();
     pt_out.z = pt_world.z();

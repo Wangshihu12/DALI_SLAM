@@ -18,7 +18,7 @@ namespace fs = std::experimental::filesystem;
 bool compare_time_func (LidarData lidar_data1, LidarData lidar_data2) { return (lidar_data1.start_time_s < lidar_data2.start_time_s); }
 bool compare_time_func1 (ouster_ros::Point pt1,ouster_ros::Point pt2) { return (pt1.t < pt2.t); }
 
-void parseLivoxLidar(const livox_ros_driver::CustomMsgConstPtr &msg, int point_filter_num, LidarData &one_frame_lidar_data)
+void parseLivoxLidar(const livox_ros_driver2::CustomMsgConstPtr &msg, int point_filter_num, LidarData &one_frame_lidar_data)
 {
     ITPointCloud pointcloud;
     int point_num = msg->point_num;
@@ -130,7 +130,7 @@ void loadLidarDataFromRosbag(std::string rosbag_path, int lidar_type, int point_
         switch (lidar_type)
         {
             case LIVOX:
-                parseLivoxLidar(m.instantiate<livox_ros_driver::CustomMsg>(), point_filter_num, one_frame_lidar_data);
+                parseLivoxLidar(m.instantiate<livox_ros_driver2::CustomMsg>(), point_filter_num, one_frame_lidar_data);
                 lidar_data.push_back(one_frame_lidar_data);
                 break;
 
@@ -170,7 +170,7 @@ void loadLidarDataFromRosbag(std::string rosbag_path, int lidar_type, int point_
         switch (lidar_type)
         {
             case LIVOX:
-                parseLivoxLidar(m.instantiate<livox_ros_driver::CustomMsg>(), point_filter_num, one_frame_lidar_data);
+                parseLivoxLidar(m.instantiate<livox_ros_driver2::CustomMsg>(), point_filter_num, one_frame_lidar_data);
                 lidar_data.push_back(one_frame_lidar_data);
                 break;
 

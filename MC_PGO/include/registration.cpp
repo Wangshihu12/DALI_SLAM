@@ -126,7 +126,8 @@ void scanToMapRegi(PointCloudPtr scan_points, KD_TREE<PointXYZ> &kdtree_map,
         auto delta = tmp_pose.inverse() * scan_pose;
         // cout << scan2map_iteration << "th iteration, rotation change:" << delta.rotation().axisAngle().second * 57.3 << endl;
         // cout << scan2map_iteration << "th iteration, translation change:" << delta.translation().norm() * 100 << endl;
-        if (delta.rotation().axisAngle().second * 57.3 < 0.05 &&
+        double rotation_angle = std::acos((delta.rotation().matrix().trace() - 1.0) / 2.0);
+        if (rotation_angle * 57.3 < 0.05 &&
             delta.translation().norm() * 100 < 1) // 0.05deg and 1cm
             break;
     }
@@ -217,7 +218,8 @@ void scanToMapRegi(PointCloudPtr scan_points, PointCloudPtr map,
         auto delta = tmp_pose.inverse() * scan_pose;
         // cout << scan2map_iteration << "th iteration, rotation change:" << delta.rotation().axisAngle().second * 57.3 << endl;
         // cout << scan2map_iteration << "th iteration, translation change:" << delta.translation().norm() * 100 << endl;
-        if (delta.rotation().axisAngle().second * 57.3 < 0.05 && delta.translation().norm() * 100 < 1) // 0.05deg and 1cm
+        double rotation_angle = std::acos((delta.rotation().matrix().trace() - 1.0) / 2.0);
+        if (rotation_angle * 57.3 < 0.05 && delta.translation().norm() * 100 < 1) // 0.05deg and 1cm
             break;
     }
 }

@@ -7,15 +7,15 @@
 #ifndef HELMET_CALIB_IO_H
 #define HELMET_CALIB_IO_H
 
-#include <livox_ros_driver/CustomMsg.h>
+#include <livox_ros_driver2/CustomMsg.h>
 #include "types.h"
 
 ///@brief Parse livox custommsg into custom LidarData
 ///
-/// \param[in] msg in livox_ros_driver::CustomMsgConstPtr format
+/// \param[in] msg in livox_ros_driver2::CustomMsgConstPtr format
 /// \param[in] point_filter_num in int format
 /// \param[out] one_frame_lidar_data in LidarData format
-void parseLivoxLidar(const livox_ros_driver::CustomMsgConstPtr &msg, int point_filter_num, LidarData &one_frame_lidar_data);
+void parseLivoxLidar(const livox_ros_driver2::CustomMsgConstPtr &msg, int point_filter_num, LidarData &one_frame_lidar_data);
 
 ///@brief load vector of lidardata from rosbag
 ///
